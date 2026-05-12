@@ -26,3 +26,4 @@ dist-ssr
 # Course files (not committed)
 FOLLOWUP.md
 slides/
+coverage/
