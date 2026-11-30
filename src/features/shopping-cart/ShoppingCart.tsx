@@ -13,10 +13,10 @@ export function ShoppingCart({ items, onRemoveItem }: ShoppingCartProps) {
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0)
 
   return (
-    <section className="lg:col-span-1">
+    <section aria-labelledby="cart-heading" className="lg:col-span-1">
       <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl p-6 sticky top-24 border border-indigo-100">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-2xl font-bold text-gray-800">Shopping Cart</h2>
+          <h2 id="cart-heading" className="text-2xl font-bold text-gray-800">Shopping Cart</h2>
           <span className="bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">
             {itemCount}
           </span>

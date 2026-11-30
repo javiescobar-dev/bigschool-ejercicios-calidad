@@ -26,3 +26,5 @@ dist-ssr
 # Course files (not committed)
 FOLLOWUP.md
 slides/
+test-results/
+playwright-report/
