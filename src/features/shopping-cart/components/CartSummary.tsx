@@ -1,15 +1,13 @@
 import { BUSINESS_RULES } from '@shared/constants/businessRules'
 import { formatPrice } from '@shared/utils/formatPrice'
+import { calculateOrderDiscount } from '@/features/shopping-cart/calculateOrderDiscount'
 
 interface CartSummaryProps {
   subtotal: number
 }
 
 export function CartSummary({ subtotal }: CartSummaryProps) {
-  let discount = 0
-  if (subtotal >= BUSINESS_RULES.orderDiscount.threshold) {
-    discount = subtotal * BUSINESS_RULES.orderDiscount.rate
-  }
+  const discount = calculateOrderDiscount(subtotal)
   const total = subtotal - discount
 
   return (
