@@ -46,4 +46,10 @@ describe('CartSummary', () => {
     const button = screen.getByRole('button', { name: /proceed to checkout/i })
     expect(button).not.toBeDisabled()
   })
+
+  it('should display secure checkout and free shipping message', () => {
+    render(<CartSummary subtotal={100} />)
+    expect(screen.getByText(/secure checkout/i)).toBeInTheDocument()
+    expect(screen.getByText(/free shipping over \$100/i)).toBeInTheDocument()
+  })
 })

@@ -1,3 +1,4 @@
+import { BUSINESS_RULES } from '@shared/constants/businessRules'
 import { formatPrice } from '@shared/utils/formatPrice'
 
 interface CartSummaryProps {
@@ -5,10 +6,9 @@ interface CartSummaryProps {
 }
 
 export function CartSummary({ subtotal }: CartSummaryProps) {
-  // ❌ CODE SMELL: Magic numbers - ¿Qué significan 100, 0.15?
   let discount = 0
-  if (subtotal >= 100) {
-    discount = subtotal * 0.15  // 15% discount for orders $100+
+  if (subtotal >= BUSINESS_RULES.orderDiscount.threshold) {
+    discount = subtotal * BUSINESS_RULES.orderDiscount.rate
   }
   const total = subtotal - discount
 
@@ -41,7 +41,7 @@ export function CartSummary({ subtotal }: CartSummaryProps) {
         Proceed to Checkout
       </button>
       <p className="text-xs text-gray-400 text-center mt-3">
-        💳 Secure checkout • 🚚 Free shipping over $100
+        💳 Secure checkout • 🚚 Free shipping over ${BUSINESS_RULES.freeShipping.threshold}
       </p>
     </div>
   )
