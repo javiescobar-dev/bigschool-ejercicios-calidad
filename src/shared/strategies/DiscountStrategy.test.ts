@@ -81,5 +81,27 @@ describe('DiscountCalculator', () => {
       const strategy = DiscountCalculator.getStrategyForOrder(100)
       expect(strategy.calculate(100)).toBe(15)
     })
+
+    it ('should apply loyalty points discount for orders with sufficient loyalty points', () => {
+      const subtotal = 50
+      const strategy = DiscountCalculator.getStrategyForOrder(subtotal, 1000)
+      expect(strategy.calculate(subtotal)).toBe(2.5) // 50 * 0.05
+    })
+
+    it ('should not apply loyalty points discount for orders with insufficient loyalty points', () => {
+      let subtotal = 100
+      const strategy = DiscountCalculator.getStrategyForOrder(subtotal, 999)
+      expect(strategy.calculate(subtotal)).toBe(15) // 100 * 0.15
+
+      subtotal = 50
+      const strategyBelowThreshold = DiscountCalculator.getStrategyForOrder(subtotal, 999)
+      expect(strategyBelowThreshold.calculate(subtotal)).toBe(0) // 50 * 0
+    })
+
+    it ('should return the best discount strategy when both order and loyalty discounts are applicable', () => {
+      const subtotal = 200
+      const strategy = DiscountCalculator.getStrategyForOrder(subtotal, 1000)
+      expect(strategy.calculate(subtotal)).toBe(30) // 200 * 0.15 (Order discount is better than loyalty discount of 10)
+    })
   })
 })

@@ -16,4 +16,8 @@ export const businessRules = {
     min: 1,
     max: 99,
   },
+  loyaltyPointsDiscount: {
+    threshold: 1000, // Minimum loyalty points for discount
+    percentage: 0.05, // 5% discount for 1000+ points
+  }
 } as const
