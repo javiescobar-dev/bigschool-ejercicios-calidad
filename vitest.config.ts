@@ -17,6 +17,10 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
+    // Node 25+ trae su propio localStorage (vacío sin --localstorage-file) que tapa el de jsdom
+    poolOptions: {
+      forks: { execArgv: ['--no-experimental-webstorage'] },
+    },
     exclude: ['node_modules', 'e2e'],
     coverage: {
       provider: 'v8',
