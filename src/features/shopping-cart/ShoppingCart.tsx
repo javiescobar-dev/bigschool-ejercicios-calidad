@@ -6,9 +6,10 @@ import type { CartItem as CartItemType } from '@shared/types'
 interface ShoppingCartProps {
   items: CartItemType[]
   onRemoveItem: (productId: string) => void
+  onCheckout: () => void
 }
 
-export function ShoppingCart({ items, onRemoveItem }: ShoppingCartProps) {
+export function ShoppingCart({ items, onRemoveItem, onCheckout }: ShoppingCartProps) {
   const subtotal = calculateSubtotal(items)
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0)
 
@@ -40,7 +41,7 @@ export function ShoppingCart({ items, onRemoveItem }: ShoppingCartProps) {
           </div>
         )}
 
-        <CartSummary subtotal={subtotal} />
+        <CartSummary subtotal={subtotal} onCheckout={onCheckout} />
       </div>
     </section>
   )

@@ -38,3 +38,18 @@ export function getMetric(metricName: MetricName): number {
 export function setMetric(metricName: MetricName, value: number): void {
   localStorage.setItem(metricName, value.toString())
 }
+
+export function logConversionDashboard(): void {
+  // 1. Leer los contadores guardados
+  const cartsStarted = getMetric('cartStartedCount')
+  const checkouts = getMetric('checkoutCount')
+
+  // 2. Calcular con tus funciones puras
+  const conversionRate = calculateConversionRate(cartsStarted, checkouts)
+  const status = getConversionStatus(conversionRate)
+
+  // 3. Mostrarlo (aquí va el redondeo: es presentación)
+  console.log(`📊 Conversion Rate: ${conversionRate.toFixed(1)}% ${status}`)
+  console.log(`   Carts started: ${cartsStarted}`)
+  console.log(`   Checkouts: ${checkouts}`)
+}

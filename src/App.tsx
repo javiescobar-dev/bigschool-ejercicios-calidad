@@ -3,11 +3,23 @@ import { ProductCatalog } from '@features/product-catalog/ProductCatalog'
 import { ShoppingCart } from '@features/shopping-cart/ShoppingCart'
 import { PRODUCTS } from '@shared/data/products'
 import type { Product, CartItem } from '@shared/types'
+import { incrementMetric, logConversionDashboard } from './infrastructure/monitoring/cartMetrics'
 
 function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([])
 
+  const handleCheckout = () => {
+    incrementMetric('checkoutCount')
+    setCartItems([])                 // vaciar el carrito
+    logConversionDashboard()
+  }
+
   const handleAddToCart = (product: Product) => {
+    if (cartItems.length === 0) {
+      // Increment the cartStartedCount metric when the first item is added to the cart
+      incrementMetric('cartStartedCount')
+    }
+
     setCartItems(prevItems => {
       const existingItem = prevItems.find(item => item.id === product.id)
 
@@ -52,7 +64,7 @@ function App() {
       <main className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <ProductCatalog products={PRODUCTS} onAddToCart={handleAddToCart} />
-          <ShoppingCart items={cartItems} onRemoveItem={handleRemoveItem} />
+          <ShoppingCart items={cartItems} onRemoveItem={handleRemoveItem} onCheckout={handleCheckout} />
         </div>
       </main>
 

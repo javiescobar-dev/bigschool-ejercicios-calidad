@@ -3,9 +3,10 @@ import { DiscountCalculator } from '@shared/strategies/DiscountCalculator'
 
 interface CartSummaryProps {
   subtotal: number
+  onCheckout: () => void
 }
 
-export function CartSummary({ subtotal }: CartSummaryProps) {
+export function CartSummary({ subtotal, onCheckout }: CartSummaryProps) {
   // ✅ REFACTORED: Using Strategy Pattern (Open/Closed Principle)
   // Easy to add new discount types without modifying this code
   const strategy = DiscountCalculator.getStrategyForOrder(subtotal)
@@ -32,6 +33,7 @@ export function CartSummary({ subtotal }: CartSummaryProps) {
         </div>
       </div>
       <button
+        onClick={onCheckout}
         disabled={subtotal === 0}
         className={`w-full py-3 px-4 rounded-xl font-semibold shadow-md ${
           subtotal === 0
