@@ -25,21 +25,28 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
+      include: ['src/**/*.{ts,tsx}'],      // ← solo tu código: fuera eslint.config.js y similares
       exclude: [
-        'node_modules/',
-        'src/test/',
-        'e2e/',
-        '*.config.ts',
-        '**/*.d.ts',
-        '**/*.test.{ts,tsx}',
-        '**/*.spec.{ts,tsx}',
+        // 🔧 INFRASTRUCTURE (0 %): arranque y tipos, ya los valida TypeScript
+        'src/main.tsx',
+        'src/shared/types/**',
+        'src/shared/data/**',
+        'src/shared/constants/**',
       ],
       thresholds: {
-        global: {
-          functions: 100,
-          lines: 80,
-          branches: 80,
-          statements: 80,
+        // 🎯 CORE (100 %): cálculos de dinero. Un bug = dinero perdido
+        'src/shared/utils/**': {
+          statements: 100, branches: 100, functions: 100, lines: 100,
+        },
+        'src/shared/strategies/**': {
+          statements: 100, branches: 100, functions: 100, lines: 100,
+        },
+        // ⭐ IMPORTANT (80 %): interfaz de usuario. Un bug = persona frustrada
+        'src/features/**': {
+          statements: 80, branches: 80, functions: 80, lines: 80,
+        },
+        'src/App.tsx': {
+          statements: 80, branches: 80, functions: 80, lines: 80,
         },
       },
     },
