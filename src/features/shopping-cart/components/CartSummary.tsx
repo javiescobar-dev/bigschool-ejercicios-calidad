@@ -1,5 +1,6 @@
 import { formatPrice } from '@shared/utils/formatPrice'
 import { DiscountCalculator } from '@shared/strategies/DiscountCalculator'
+import { businessRules } from '@/shared/constants/businessRules'
 
 interface CartSummaryProps {
   subtotal: number
@@ -42,7 +43,7 @@ export function CartSummary({ subtotal }: CartSummaryProps) {
         Proceed to Checkout
       </button>
       <p className="text-xs text-gray-400 text-center mt-3">
-        💳 Secure checkout • 🚚 Free shipping over $100
+        💳 Secure checkout • 🚚 Free shipping over ${businessRules.freeShipping.threshold}
       </p>
     </div>
   )

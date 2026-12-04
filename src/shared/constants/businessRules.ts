@@ -16,4 +16,8 @@ export const businessRules = {
     min: 1,
     max: 99,
   },
+  freeShipping: {
+    threshold: 100, // Free shipping for orders $100+
+    standardCost: 9.99, // Standard shipping cost
+  },
 } as const
