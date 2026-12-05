@@ -9,7 +9,9 @@ export default defineConfig({
 
   use: {
     baseURL: 'http://localhost:5173',
-    trace: 'on-first-retry',
+    trace: 'on',                     // para el ejercicio: siempre. En el día a día: 'retain-on-failure'
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
   },
 
   projects: [
