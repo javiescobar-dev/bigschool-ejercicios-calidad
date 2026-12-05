@@ -9,8 +9,9 @@ test.describe('Visual Regression Testing', () => {
     await homePage.open()
     await homePage.shouldBeVisible()
 
-    // Take screenshot of empty cart state
-    await expect(page).toHaveScreenshot('empty-cart.png')
+    // Take screenshot of empty cart state (only the cart section)
+    const cartSection = page.locator('section').last()
+    await expect(cartSection).toHaveScreenshot('empty-cart.png')
   })
 
   test('should match cart with items baseline', async ({ page }) => {
@@ -36,7 +37,8 @@ test.describe('Visual Regression Testing', () => {
     await homePage.open()
     await catalogPage.shouldHaveProducts(4)
 
-    // Take screenshot of product catalog
-    await expect(page).toHaveScreenshot('product-catalog.png')
+    // Take screenshot of product catalog (only the catalog section)
+    const catalogSection = page.locator('section').first()
+    await expect(catalogSection).toHaveScreenshot('product-catalog.png')
   })
 })

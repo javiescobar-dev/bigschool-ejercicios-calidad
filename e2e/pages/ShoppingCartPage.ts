@@ -72,6 +72,6 @@ export class ShoppingCartPage extends BasePage {
 
   async shouldShowSubtotal(amount: string) {
     const subtotalRow = this.page.locator('text=Subtotal').locator('..')
-    await expect(subtotalRow).toContainText(amount)
+    await expect(subtotalRow).toHaveText(`Subtotal${amount}`)
   }
 }

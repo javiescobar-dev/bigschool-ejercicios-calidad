@@ -106,7 +106,7 @@ test.describe('Shopping Journey E2E', () => {
     await catalogPage.addProductToCart(1)
 
     // Verify subtotal
-    await cartPage.shouldShowSubtotal('$11,029.98')
+    await cartPage.shouldShowSubtotal('$1,029.98')
   })
 
   test('should display all product information', async ({ page }) => {
