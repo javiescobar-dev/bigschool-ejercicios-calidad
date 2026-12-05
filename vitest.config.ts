@@ -35,7 +35,25 @@ export default defineConfig({
         '**/*.spec.{ts,tsx}',
         // 🏗️ INFRASTRUCTURE TIER (0%): TypeScript validates, no logic to test
         'src/shared/types/**',
+        'src/main.tsx',
+        '**/*.js',
       ],
+      thresholds: {
+        // 🎯 CORE (100 %): cálculos de dinero. Un bug = dinero perdido
+        'src/shared/utils/**': {
+          statements: 100, branches: 100, functions: 100, lines: 100,
+        },
+        'src/shared/strategies/**': {
+          statements: 100, branches: 100, functions: 100, lines: 100,
+        },
+        // ⭐ IMPORTANT (80 %): interfaz de usuario. Un bug = persona frustrada
+        'src/features/**': {
+          statements: 80, branches: 80, functions: 80, lines: 80,
+        },
+        'src/App.tsx': {
+          statements: 80, branches: 80, functions: 80, lines: 80,
+        },
+      },
     },
   },
 })
